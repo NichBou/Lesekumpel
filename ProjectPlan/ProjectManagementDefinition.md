@@ -17,7 +17,7 @@ Database Provider:
     Entity Framework Core
 
 Database Management System:
-    SQL Server
+    MS SQL Server
 
 Versioning Software:
     Git / Github
