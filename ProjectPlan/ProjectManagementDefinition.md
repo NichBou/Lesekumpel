@@ -11,7 +11,7 @@ Design Architecture:
     Domain Driven Design
 
 UI Libraries:
-    Radzen Component Library - https://blazor.radzen.com/
+    Angular Material - https://material.angular.io/
 
 Database Provider:
     Entity Framework Core
@@ -37,3 +37,30 @@ Arbeitsteilung:
         - Front End
         - UI / UX
 
+Development Plan:
+    MILESTONE 1:
+        BOTH:
+            - ER Diagram
+        KARIC:
+            - Create Entities
+            - Create DTOs
+            - Create App Services
+        BOURNES:
+            - Create Angular App
+            - Integrate Angular Material
+
+    MILESTONE 2:
+        KARIC:
+            - Data Seeding
+        BOURNES:
+            - QR Code Login
+    
+    MILESTONE 3:
+        BOTH:
+            - Create Letter Path Page
+            - Integrate First Game Mechanics
+        KARIC:
+            - Roles
+            - Allow teacher to manage access for students
+        BOURNES:
+            - Save Progress
