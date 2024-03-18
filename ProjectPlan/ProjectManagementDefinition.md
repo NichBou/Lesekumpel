@@ -44,7 +44,7 @@ Development Plan:
         KARIC:
             - Create Entities
             - Create DTOs
-            - Create App Services
+            - Create Crud App Services
         BOURNES:
             - Create Angular App
             - Integrate Angular Material
