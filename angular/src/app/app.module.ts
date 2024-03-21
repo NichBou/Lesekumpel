@@ -16,6 +16,9 @@ import { APP_ROUTE_PROVIDER } from './route.provider';
 import { FeatureManagementModule } from '@abp/ng.feature-management';
 import { AbpOAuthModule } from '@abp/ng.oauth';
 import { ThemeBasicModule } from '@abp/ng.theme.basic';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @NgModule({
   imports: [
@@ -36,9 +39,11 @@ import { ThemeBasicModule } from '@abp/ng.theme.basic';
     
     FeatureManagementModule.forRoot(),
           ThemeBasicModule.forRoot(),
+
+    MatSlideToggleModule
   ],
   declarations: [AppComponent],
-  providers: [APP_ROUTE_PROVIDER],
+  providers: [APP_ROUTE_PROVIDER, provideAnimationsAsync()],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

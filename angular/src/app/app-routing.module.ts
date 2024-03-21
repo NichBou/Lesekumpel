@@ -25,6 +25,7 @@ const routes: Routes = [
     loadChildren: () =>
       import('@abp/ng.setting-management').then(m => m.SettingManagementModule.forLazy()),
   },
+  { path: 'ui-test', loadChildren: () => import('./ui-test/ui-test.module').then(m => m.UiTestModule) },
 ];
 
 @NgModule({
