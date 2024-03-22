@@ -9,10 +9,6 @@ namespace Lesekumpel.Game
 {
     public class SymbolGroup : Entity<Guid>
     {
-        public Guid? PreviousSymbolGroupId { get; set; }
-        public SymbolGroup? PreviousSymbolGroup { get; set; }
-        public virtual ICollection<SymbolGroup> SymbolGroups { get; set; }
-
         public virtual ICollection<Symbol> Symbols { get; set; }
     }
 }

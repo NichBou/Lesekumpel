@@ -15,7 +15,7 @@ namespace Lesekumpel.Game
         public SymbolGroup SymbolGroup { get; set; }
 
         public Guid? PreviousSymbolId { get; set; }
-        public Symbol? PreviousSymbol { get; set; }
+        public Symbol PreviousSymbol { get; set; }
         public virtual ICollection<Symbol> Symbols { get; set; }
     }
 }

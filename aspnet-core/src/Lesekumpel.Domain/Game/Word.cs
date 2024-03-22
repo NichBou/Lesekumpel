@@ -9,6 +9,7 @@ namespace Lesekumpel.Game
 {
     public class Word : Entity<Guid>
     {
+        public string TextString { get; set; }
         public int SyllablesCount { get; set; }
         public string SoundFilename { get; set; }
         public string PictureFilename { get; set; }
