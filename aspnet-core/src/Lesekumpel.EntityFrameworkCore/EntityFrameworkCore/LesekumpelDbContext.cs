@@ -1,9 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Lesekumpel.Administration;
+using Lesekumpel.Game;
+using Microsoft.EntityFrameworkCore;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
 using Volo.Abp.Data;
 using Volo.Abp.DependencyInjection;
 using Volo.Abp.EntityFrameworkCore;
+using Volo.Abp.EntityFrameworkCore.Modeling;
 using Volo.Abp.FeatureManagement.EntityFrameworkCore;
 using Volo.Abp.Identity;
 using Volo.Abp.Identity.EntityFrameworkCore;
@@ -24,6 +27,17 @@ public class LesekumpelDbContext :
     ITenantManagementDbContext
 {
     /* Add DbSet properties for your Aggregate Roots / Entities here. */
+    public DbSet<Symbol> Symbols { get; set; }
+    public DbSet<SymbolGroup> SymbolGroups { get; set; }
+    public DbSet<Word> Words { get; set; }
+    public DbSet<SelectedWord> SelectedWords { get; set; }
+    public DbSet<SymbolResult> SymbolResults { get; set; }
+
+    public DbSet<Teacher> Teachers { get; set; }
+    public DbSet<Student> Students { get; set; }
+    public DbSet<SchoolClass> SchoolClasses { get; set; }
+    public DbSet<SchoolYear> SchoolYears { get; set; }
+
 
     #region Entities from the modules
 
@@ -82,5 +96,113 @@ public class LesekumpelDbContext :
         //    b.ConfigureByConvention(); //auto configure for the base class props
         //    //...
         //});
+
+        builder.Entity<Symbol>(b =>
+        {
+            b.ToTable(LesekumpelConsts.DbTablePrefix + "Symbols", LesekumpelConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+
+            b.Property(x => x.Characters);
+            b.HasOne<SymbolGroup>()
+                .WithMany()
+                .HasForeignKey(x => x.SymbolGroupId);
+
+            b.HasOne<Symbol>()
+                .WithMany()
+                .HasForeignKey(x => x.PreviousSymbol);
+        });
+
+        builder.Entity<SymbolGroup>(b =>
+        {
+            b.ToTable(LesekumpelConsts.DbTablePrefix + "SymbolGroups", LesekumpelConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+
+            b.Property(x => x.PreviousSymbolGroup);
+        });
+        
+        builder.Entity<Word>(b =>
+        {
+            b.ToTable(LesekumpelConsts.DbTablePrefix + "Words", LesekumpelConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+
+            b.Property(x => x.SyllablesCount);
+            b.Property(x => x.SoundFilename);
+            b.Property(x => x.PictureFilename);
+        });
+
+        builder.Entity<SelectedWord>(b =>
+        {
+            b.ToTable(LesekumpelConsts.DbTablePrefix + "SelectedWords", LesekumpelConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+
+            b.Property(x => x.PositionCorrect);
+            b.Property(x => x.SyllablesCorrect);
+
+            b.HasOne<SymbolResult>()
+                .WithMany()
+                .HasForeignKey(x => x.Result);
+
+            b.HasOne<Word>()
+                .WithMany()
+                .HasForeignKey(x => x.Word);
+        });
+
+        builder.Entity<SymbolResult>(b =>
+        {
+            b.ToTable(LesekumpelConsts.DbTablePrefix + "SymbolResults", LesekumpelConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+
+            b.Property(x => x.Symbol);
+            b.Property(x => x.DifficultyLevel);
+
+            b.HasOne<Student>()
+               .WithMany()
+               .HasForeignKey(x => x.Student);
+        });
+
+        builder.Entity<Teacher>(b =>
+        {
+            b.ToTable(LesekumpelConsts.DbTablePrefix + "Teachers", LesekumpelConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+
+            b.Property(x => x.SchoolClass);
+
+            b.HasOne<IdentityUser>()
+               .WithMany()
+               .HasForeignKey(x => x.UserId);
+        });
+
+        builder.Entity<Student>(b =>
+        {
+            b.ToTable(LesekumpelConsts.DbTablePrefix + "Students", LesekumpelConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+
+            b.Property(x => x.QRCodeIdentifier);
+            b.Property(x => x.SchoolClass);
+
+            b.HasOne<IdentityUser>()
+               .WithMany()
+               .HasForeignKey(x => x.UserId);
+        });
+
+        builder.Entity<SchoolClass>(b =>
+        {
+            b.ToTable(LesekumpelConsts.DbTablePrefix + "SchoolClasses", LesekumpelConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+
+            b.Property(x => x.Name);
+
+            b.HasOne<SchoolYear>()
+                .WithMany()
+                .HasForeignKey(x => x.SchoolYear);
+        });
+
+        builder.Entity<SchoolYear>(b =>
+        {
+            b.ToTable(LesekumpelConsts.DbTablePrefix + "SchoolYears", LesekumpelConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+
+            b.Property(x => x.Name);
+        });
     }
 }
