@@ -97,19 +97,21 @@ public class LesekumpelDbContext :
         //    //...
         //});
 
+        /*
         builder.Entity<Symbol>(b =>
         {
             b.ToTable(LesekumpelConsts.DbTablePrefix + "Symbols", LesekumpelConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
 
-            b.Property(x => x.Characters);
-            b.HasOne<SymbolGroup>()
-                .WithMany()
+            //b.Property(x => x.Characters);
+
+            b.HasOne(x => x.SymbolGroup)
+                .WithMany(x => x.Symbols)
                 .HasForeignKey(x => x.SymbolGroupId);
 
-            b.HasOne<Symbol>()
-                .WithMany()
-                .HasForeignKey(x => x.PreviousSymbol);
+            b.HasMany(x => x.Symbols)
+                .WithOne(x => x.PreviousSymbol)
+                .HasForeignKey(x => x.PreviousSymbolId);
         });
 
         builder.Entity<SymbolGroup>(b =>
@@ -117,17 +119,19 @@ public class LesekumpelDbContext :
             b.ToTable(LesekumpelConsts.DbTablePrefix + "SymbolGroups", LesekumpelConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
 
-            b.Property(x => x.PreviousSymbolGroup);
+            b.HasMany(x => x.SymbolGroups)
+                .WithOne(x => x.PreviousSymbolGroup)
+                .HasForeignKey(x => x.PreviousSymbolGroupId);
         });
-        
+
         builder.Entity<Word>(b =>
         {
             b.ToTable(LesekumpelConsts.DbTablePrefix + "Words", LesekumpelConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
 
-            b.Property(x => x.SyllablesCount);
-            b.Property(x => x.SoundFilename);
-            b.Property(x => x.PictureFilename);
+            //b.Property(x => x.SyllablesCount);
+            //b.Property(x => x.SoundFilename);
+            //b.Property(x => x.PictureFilename);
         });
 
         builder.Entity<SelectedWord>(b =>
@@ -135,8 +139,8 @@ public class LesekumpelDbContext :
             b.ToTable(LesekumpelConsts.DbTablePrefix + "SelectedWords", LesekumpelConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
 
-            b.Property(x => x.PositionCorrect);
-            b.Property(x => x.SyllablesCorrect);
+            //b.Property(x => x.PositionCorrect);
+            //b.Property(x => x.SyllablesCorrect);
 
             b.HasOne<SymbolResult>()
                 .WithMany()
@@ -152,8 +156,8 @@ public class LesekumpelDbContext :
             b.ToTable(LesekumpelConsts.DbTablePrefix + "SymbolResults", LesekumpelConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
 
-            b.Property(x => x.Symbol);
-            b.Property(x => x.DifficultyLevel);
+            //b.Property(x => x.Symbol);
+            //b.Property(x => x.DifficultyLevel);
 
             b.HasOne<Student>()
                .WithMany()
@@ -165,7 +169,7 @@ public class LesekumpelDbContext :
             b.ToTable(LesekumpelConsts.DbTablePrefix + "Teachers", LesekumpelConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
 
-            b.Property(x => x.SchoolClass);
+            //b.Property(x => x.SchoolClass);
 
             b.HasOne<IdentityUser>()
                .WithMany()
@@ -177,8 +181,8 @@ public class LesekumpelDbContext :
             b.ToTable(LesekumpelConsts.DbTablePrefix + "Students", LesekumpelConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
 
-            b.Property(x => x.QRCodeIdentifier);
-            b.Property(x => x.SchoolClass);
+            //b.Property(x => x.QRCodeIdentifier);
+            //b.Property(x => x.SchoolClass);
 
             b.HasOne<IdentityUser>()
                .WithMany()
@@ -190,7 +194,7 @@ public class LesekumpelDbContext :
             b.ToTable(LesekumpelConsts.DbTablePrefix + "SchoolClasses", LesekumpelConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
 
-            b.Property(x => x.Name);
+            //b.Property(x => x.Name);
 
             b.HasOne<SchoolYear>()
                 .WithMany()
@@ -202,7 +206,7 @@ public class LesekumpelDbContext :
             b.ToTable(LesekumpelConsts.DbTablePrefix + "SchoolYears", LesekumpelConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
 
-            b.Property(x => x.Name);
-        });
+            //b.Property(x => x.Name);
+        });*/
     }
 }

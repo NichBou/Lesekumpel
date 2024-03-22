@@ -10,7 +10,12 @@ namespace Lesekumpel.Game
     public class Symbol : Entity<Guid>
     {
         public string Characters { get; set; }
+
         public Guid SymbolGroupId { get; set; }
-        public Guid PreviousSymbol { get; set; }
+        public SymbolGroup SymbolGroup { get; set; }
+
+        public Guid? PreviousSymbolId { get; set; }
+        public Symbol? PreviousSymbol { get; set; }
+        public virtual ICollection<Symbol> Symbols { get; set; }
     }
 }
